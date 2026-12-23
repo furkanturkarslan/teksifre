@@ -1,0 +1,34 @@
+<%- include('parcalar/ust', { baslikMetni: 'Güvenlik' }) %>
+<div class="bolum-baslik"><h1>Güvenlik</h1><p class="soluk">Hesabınızı şifrenin yanında ikinci bir adımla koruyun.</p></div>
+<% if (bilgi) { %><div class="uyari bilgi"><%= bilgi %></div><% } %>
+<% if (hata) { %><div class="uyari hata"><%= hata %></div><% } %>
+<div class="panel">
+  <h3>İki adımlı doğrulama (TOTP) <span class="rozet <%= k.totp_acik ? 'iyi' : 'dikkat' %>"><%= k.totp_acik ? 'Açık' : 'Kapalı' %></span></h3>
+  <% if (kurulum) { %>
+  <div class="tfa-kurulum">
+    <img src="<%= kurulum.qr %>" alt="Doğrulama uygulaması için QR kod" width="200" height="200">
+    <ol>
+      <li>Telefonunuza Google Authenticator, Microsoft Authenticator ya da benzeri bir uygulama kurun.</li>
+      <li>Uygulamada “QR kod tara” deyip yandaki kodu okutun. Tarayamıyorsanız anahtarı elle girin:<br><code class="anahtar"><%= kurulum.sir.match(/.{1,4}/g).join(' ') %></code></li>
+      <li>Uygulamanın gösterdiği 6 haneli kodu yazıp onaylayın.</li>
+    </ol>
+  </div>
+  <form method="post" action="/hesabim/guvenlik" class="satir-form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="islem" value="ac">
+    <input name="kod" class="kod-kutu" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="000000" required>
+    <button class="dugme ana">İki adımlı doğrulamayı aç</button>
+  </form>
+  <% } else { %>
+  <p>Her girişte şifrenizden sonra doğrulama uygulamanızdaki kod istenir. Kapatmak için güncel kodu girin.</p>
+  <form method="post" action="/hesabim/guvenlik" class="satir-form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="islem" value="kapat">
+    <input name="kod" class="kod-kutu" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="000000" required>
+    <button class="dugme tehlike">Kapat</button>
+  </form>
+  <% } %>
+</div>
+<div class="panel">
+  <h3>Şifre</h3>
+  <p class="soluk">TekSifre şifrenizi saklamaz; şifre üniversitenin kimlik servisinde doğrulanır. Şifre değiştirme ve sıfırlama üniversite e-posta sistemi üzerinden yapılır.</p>
+</div>
+<%- include('parcalar/alt') %>

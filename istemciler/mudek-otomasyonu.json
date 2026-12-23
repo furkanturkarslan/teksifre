@@ -1,0 +1,25 @@
+{
+  "istemci": {
+    "clientId": "mudek-otomasyonu",
+    "ad": "MÜDEK",
+    "aciklama": "Akreditasyon kanıt ve rapor yönetimi",
+    "tur": "gizli",
+    "sir": "yerel-gelistirme-sirri-mudek-otomasyonu-0001",
+    "anaSayfa": "http://localhost:5301",
+    "girisDonusAdresleri": [
+      "http://localhost:5301/signin-oidc"
+    ],
+    "cikisDonusAdresleri": [
+      "http://localhost:5301/signout-callback-oidc"
+    ],
+    "backchannelAdresi": "http://localhost:5300/api/auth/backchannel-logout",
+    "kapsamlar": "openid profile email roles kurum",
+    "izinliRoller": [
+      "AkademikPersonel",
+      "BolumBaskani",
+      "MudekYoneticisi"
+    ]
+  },
+  "yeniRoller": [],
+  "demoKullanicilar": []
+}

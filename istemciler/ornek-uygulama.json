@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/SSO-Projects/teksifre-kit/main/sema/teksifre-istemci.schema.json",
+  "istemci": {
+    "clientId": "teksifre-ornek",
+    "ad": "Örnek Otomasyon",
+    "aciklama": "TekSifre'nin kendi deneme uygulaması; kitin test aracı bununla çalışır.",
+    "ikon": "box",
+    "tur": "gizli",
+    "sir": "yerel-gelistirme-sirri-teksifre-ornek-7f3a",
+    "anaSayfa": "http://localhost:5101",
+    "girisDonusAdresleri": ["http://localhost:5101/api/auth/callback"],
+    "cikisDonusAdresleri": ["http://localhost:5101/"],
+    "backchannelAdresi": "http://localhost:5101/api/auth/backchannel-logout",
+    "rolSorguAdresi": "http://localhost:5101/api/auth/roles",
+    "kapsamlar": "openid profile email roles kurum",
+    "izinliRoller": ["AkademikPersonel", "IdariPersonel", "BolumBaskani"]
+  },
+  "yeniRoller": [],
+  "demoKullanicilar": [],
+  "test": {
+    "girisAdresi": "http://localhost:5101/api/auth/login?returnTo=%2Fapi%2Fauth%2Fme",
+    "oturumAdresi": "http://localhost:5101/api/auth/me",
+    "cikis": { "adres": "http://localhost:5101/api/auth/logout", "yontem": "POST" },
+    "kullanici": "akademik1",
+    "izinsizKullanici": "231101001"
+  }
+}

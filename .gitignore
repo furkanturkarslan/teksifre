@@ -1,0 +1,8 @@
+node_modules/
+data/
+.env
+*.db
+*.db-*
+imza-anahtari.json
+teksifre-dogrula.mjs
+*.log

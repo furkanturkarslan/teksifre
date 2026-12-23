@@ -1,0 +1,13 @@
+{
+  "name": "teksifre-ornek-uygulama",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TekSifre'ye bağlanan örnek otomasyon (kitin @teksifre/client paketiyle). Test aracının 9 denetimi için kullanılır.",
+  "type": "module",
+  "scripts": { "baslat": "node uygulama.js" },
+  "dependencies": {
+    "@teksifre/client": "https://github.com/SSO-Projects/teksifre-kit/releases/download/v0.4.0/teksifre-client-0.2.0.tgz",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.22.3"
+  }
+}

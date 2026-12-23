@@ -1,0 +1,11 @@
+<%- include('parcalar/bas', { baslikMetni: 'Erişim yok', govdeSinifi: 'orta-govde' }) %>
+<div class="orta-kart">
+  <%- include('parcalar/marka') %>
+  <div class="ikon-daire uyari-renk">!</div>
+  <h2>Bu otomasyona erişim yetkiniz yok</h2>
+  <p><strong><%= istemci.ad %></strong> yalnızca şu rollere açık: <%= istemci.izinliRoller.join(', ') %>.</p>
+  <p class="soluk">Hesabınız: <%= kullanici.kullanici_adi %> · Rolleriniz: <%= roller.join(', ') || 'yok' %></p>
+  <p class="soluk kucuk">Bir yanlışlık olduğunu düşünüyorsanız otomasyonun yöneticisine başvurun. Hata kodu: <code>erisim yok</code></p>
+  <a class="dugme ana" href="/hesabim">Uygulamalarıma dön</a>
+</div>
+</body></html>

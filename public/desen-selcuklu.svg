@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <!-- Selçuklu sekiz kollu yıldızı; uçlar komşu yıldızlara bağlanarak geçme deseni oluşturur -->
+  <g fill="none" stroke="#f9c71c" stroke-linejoin="round">
+    <polygon points="88.00,48.00 76.28,59.72 76.28,76.28 59.72,76.28 48.00,88.00 36.28,76.28 19.72,76.28 19.72,59.72 8.00,48.00 19.72,36.28 19.72,19.72 36.28,19.72 48.00,8.00 59.72,19.72 76.28,19.72 76.28,36.28" fill="#f9c71c" fill-opacity=".04" stroke-opacity=".13" stroke-width="1.3"/>
+    <polygon points="61.86,53.74 56.12,56.12 53.74,61.86 48.00,59.48 42.26,61.86 39.88,56.12 34.14,53.74 36.52,48.00 34.14,42.26 39.88,39.88 42.26,34.14 48.00,36.52 53.74,34.14 56.12,39.88 61.86,42.26 59.48,48.00" stroke-opacity=".11" stroke-width="1.1"/>
+    <path d="M88 48H96M0 48H8M48 0V8M48 88V96M76.3 19.7L96 0M19.7 19.7L0 0M19.7 76.3L0 96M76.3 76.3L96 96" stroke-opacity=".09" stroke-width="1.1"/>
+  </g>
+</svg>

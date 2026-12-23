@@ -1,0 +1,31 @@
+<%- include('parcalar/ust', { baslikMetni: 'Oturumlarım' }) %>
+<div class="bolum-baslik">
+  <h1>Açık oturumlarım</h1>
+  <p class="soluk">Hesabınızla açık olan bütün tarayıcı oturumları. Tanımadığınız bir oturumu kapatın: o oturumla girilen bütün otomasyonlardan da çıkış yapılır.</p>
+</div>
+<div class="panel">
+<table class="tablo">
+  <thead><tr><th>Cihaz / tarayıcı</th><th>IP</th><th>Başlangıç</th><th>Son işlem</th><th>Girilen otomasyonlar</th><th></th></tr></thead>
+  <tbody>
+  <% for (const o of oturumlar) { %>
+    <tr>
+      <td><%= (o.tarayici || '').replace(/\(.*?\)/g, '').slice(0, 60) || 'Bilinmiyor' %> <% if (o.sid === buOturum) { %><span class="rozet iyi">bu oturum</span><% } %> <% if (o.iki_adimli) { %><span class="rozet">2FA</span><% } %></td>
+      <td><code><%= o.ip %></code></td>
+      <td><%= tarih(o.baslangic) %></td>
+      <td><%= tarih(o.son_islem) %></td>
+      <td><%= o.istemciler || '—' %></td>
+      <td><% if (o.sid !== buOturum) { %>
+        <form method="post" action="/hesabim/oturumlar/kapat"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="sid" value="<%= o.sid %>"><button class="dugme ince tehlike">Kapat</button></form>
+      <% } %></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+<% if (oturumlar.length > 1) { %>
+<form method="post" action="/hesabim/oturumlar/kapat" class="sag">
+  <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="sid" value="digerleri">
+  <button class="dugme tehlike">Diğer bütün oturumları kapat</button>
+</form>
+<% } %>
+</div>
+<%- include('parcalar/alt') %>

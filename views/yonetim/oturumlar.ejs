@@ -1,0 +1,19 @@
+<%- include('../parcalar/ust', { baslikMetni: 'Aktif oturumlar' }) %>
+<div class="yonetim-duzen">
+<%- include('../parcalar/yonetim-menu') %>
+<div class="yonetim-icerik">
+  <div class="bolum-baslik"><h1>Aktif oturumlar</h1><p class="soluk">Bir oturumu kapatmak, o oturumla girilen bütün otomasyonlara back-channel çıkış bildirimi gönderir.</p></div>
+  <div class="panel">
+  <table class="tablo">
+    <thead><tr><th>Kullanıcı</th><th>Başlangıç</th><th>Son işlem</th><th>IP</th><th>Otomasyonlar</th><th>2FA</th><th></th></tr></thead>
+    <tbody>
+    <% for (const o of oturumlar) { %>
+      <tr><td><strong><%= [o.ad, o.soyad].filter(Boolean).join(' ') %></strong><br><span class="soluk kucuk"><%= o.kullanici_adi %></span></td>
+        <td><%= tarih(o.baslangic) %></td><td><%= tarih(o.son_islem) %></td><td><code><%= o.ip %></code></td><td><%= o.istemciler || '—' %></td><td><%= o.iki_adimli ? '✓' : '' %></td>
+        <td><form method="post" action="/yonetim/oturumlar/kapat"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="sid" value="<%= o.sid %>"><button class="dugme ince tehlike">Kapat</button></form></td></tr>
+    <% } %>
+    </tbody>
+  </table>
+  </div>
+</div></div>
+<%- include('../parcalar/alt') %>

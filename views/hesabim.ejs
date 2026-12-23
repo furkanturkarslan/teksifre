@@ -1,0 +1,51 @@
+<%- include('parcalar/ust', { baslikMetni: 'Uygulamalarım' }) %>
+<section class="karsilama">
+  <div>
+    <p class="ust-etiket"><%= { Ogrenci: 'Öğrenci', AkademikPersonel: 'Akademik personel', IdariPersonel: 'İdari personel', Sistem: 'Sistem hesabı' }[k.tur] || k.tur %><%= k.bolum ? ' · ' + k.bolum : '' %></p>
+    <h1>Merhaba, <%= [k.unvan, k.ad, k.soyad].filter(Boolean).join(' ') || k.kullanici_adi %></h1>
+    <p class="soluk"><%= k.eposta %><%= k.ogrenci_no ? ' · Öğrenci no ' + k.ogrenci_no : '' %></p>
+  </div>
+  <div class="ozet-kutular">
+    <div class="ozet"><span><%= kartlar.length %></span>uygulama</div>
+    <div class="ozet"><span><%= oturumSayisi %></span>açık oturum</div>
+    <div class="ozet <%= k.totp_acik ? 'iyi' : 'dikkat' %>"><span><%= k.totp_acik ? 'Açık' : 'Kapalı' %></span>iki adımlı</div>
+  </div>
+</section>
+
+<section>
+  <div class="bolum-baslik"><h2>Uygulamalarım</h2><p class="soluk">Erişiminiz olan otomasyonlar. Tıklayınca şifre sorulmadan açılır.</p></div>
+  <% if (!kartlar.length) { %>
+    <div class="bos-durum">Hesabınızın erişebildiği bir otomasyon henüz yok.</div>
+  <% } else { %>
+  <div class="kart-izgara">
+    <% for (const { istemci, rol } of kartlar) { %>
+    <a class="uyg-kart" href="<%= istemci.anaSayfa || '#' %>">
+      <span class="uyg-ikon"><%= basHarf(istemci.ad) %></span>
+      <span class="uyg-govde">
+        <strong><%= istemci.ad %></strong>
+        <small><%= istemci.aciklama %></small>
+        <% if (rol.roller && rol.roller.length) { %><span class="rozetler"><% for (const r of rol.roller) { %><span class="rozet uyg"><%= r %></span><% } %></span><% } %>
+      </span>
+      <span class="ok">→</span>
+    </a>
+    <% } %>
+  </div>
+  <% } %>
+</section>
+
+<section class="iki-sutun">
+  <div class="panel">
+    <h3>TekSifre rollerim</h3>
+    <p class="soluk kucuk">TekSifre yalnızca kim olduğunuzu söyler; otomasyon içi yetkiler (komisyon, danışmanlık …) her otomasyonun kendisinde verilir.</p>
+    <div class="rozetler"><% for (const r of roller) { %><span class="rozet"><%= roltanimlari[r] || r %></span><% } %></div>
+  </div>
+  <div class="panel">
+    <h3>Güvenlik</h3>
+    <ul class="kontrol-liste">
+      <li class="<%= k.totp_acik ? 'tamam' : 'eksik' %>">İki adımlı doğrulama <%= k.totp_acik ? 'açık' : 'kapalı' %> · <a href="/hesabim/guvenlik"><%= k.totp_acik ? 'Yönet' : 'Aç' %></a></li>
+      <li class="tamam">Şifreniz TekSifre'de ve otomasyonlarda saklanmaz</li>
+      <li class="tamam">Son giriş: <%= tarih(k.son_giris) %></li>
+    </ul>
+  </div>
+</section>
+<%- include('parcalar/alt') %>

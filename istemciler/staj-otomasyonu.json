@@ -1,0 +1,25 @@
+{
+  "istemci": {
+    "clientId": "staj-otomasyonu",
+    "ad": "Staj Otomasyonu",
+    "aciklama": "Staj başvurusu, defter ve değerlendirme",
+    "tur": "gizli",
+    "sir": "yerel-gelistirme-sirri-staj-otomasyonu-0001",
+    "anaSayfa": "http://localhost:5261",
+    "girisDonusAdresleri": [
+      "http://localhost:5261/signin-oidc"
+    ],
+    "cikisDonusAdresleri": [
+      "http://localhost:5261/signout-callback-oidc"
+    ],
+    "backchannelAdresi": "http://localhost:5260/api/auth/backchannel-logout",
+    "kapsamlar": "openid profile email roles kurum",
+    "izinliRoller": [
+      "Ogrenci",
+      "AkademikPersonel",
+      "StajYoneticisi"
+    ]
+  },
+  "yeniRoller": [],
+  "demoKullanicilar": []
+}

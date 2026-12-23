@@ -1,0 +1,56 @@
+<%- include('../parcalar/ust', { baslikMetni: u.kullanici_adi }) %>
+<div class="yonetim-duzen">
+<%- include('../parcalar/yonetim-menu') %>
+<div class="yonetim-icerik">
+  <p class="kucuk"><a href="/yonetim/kullanicilar">← Kullanıcılar</a></p>
+  <div class="bolum-baslik"><h1><%= [u.unvan, u.ad, u.soyad].filter(Boolean).join(' ') || u.eposta %></h1>
+    <p class="soluk"><%= u.eposta %> · <code>sub</code> <code><%= u.sub %></code></p></div>
+  <div>
+    <div class="panel">
+      <h3>Kimlik bilgileri</h3>
+      <dl class="tanim">
+        <dt>Kullanıcı türü</dt><dd>
+          <form method="post" action="/yonetim/kullanicilar/<%= u.id %>/islem" class="satir-form">
+            <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="islem" value="tur">
+            <select name="tur"><% for (const t of ['Ogrenci','AkademikPersonel','IdariPersonel']) { %><option <%= u.tur===t?'selected':'' %>><%= t %></option><% } %></select>
+            <button class="dugme ince">Kaydet</button></form></dd>
+        <dt>Bölüm</dt><dd><%= u.bolum || '—' %></dd>
+        <dt>Öğrenci no</dt><dd><%= u.ogrenci_no || '—' %></dd>
+        <dt>Kaynak</dt><dd><%= { uni: 'Üniversite API', demo: 'Demo (yerel)', onceden: 'Önceden eklendi' }[u.kaynak] %></dd>
+        <dt>Kayıt / son giriş</dt><dd><%= tarih(u.olusturma) %> / <%= tarih(u.son_giris) %></dd>
+        <dt>İki adımlı</dt><dd><%= u.totp_acik ? 'Açık' : 'Kapalı' %></dd>
+        <dt>Durum</dt><dd><%= !u.aktif ? 'Pasif' : (u.kilit_bitis > Date.now() ? 'Kilitli (' + tarih(u.kilit_bitis) + ' kadar)' : 'Aktif') %></dd>
+      </dl>
+      <div class="dugme-satir">
+        <% for (const [islem, ad, sinif] of [['kilit_ac','Kilidi aç',''],['oturumlari_kapat','Oturumlarını kapat',''],['iki_adimli_sifirla','2FA sıfırla',''],['aktiflik', u.aktif ? 'Hesabı pasif yap' : 'Hesabı aktif yap','tehlike']]) { %>
+        <form method="post" action="/yonetim/kullanicilar/<%= u.id %>/islem"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="islem" value="<%= islem %>"><button class="dugme ince <%= sinif %>"><%= ad %></button></form>
+        <% } %>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>TekSifre rolleri</h3>
+      <p class="soluk kucuk">Yalnızca kullanıcı türü, bölüm başkanlığı ve otomasyon yönetici rolleri TekSifre'de durur (kurallar §2.1).</p>
+      <table class="tablo sik">
+        <thead><tr><th>Rol</th><th>Veren</th><th>Tarih</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><span class="rozet"><%= u.tur %></span></td><td class="soluk">kullanıcı türü</td><td></td><td></td></tr>
+          <% for (const v of verilen) { %>
+          <tr><td><span class="rozet"><%= v.rol %></span> <span class="soluk kucuk"><%= v.ad %></span></td><td class="kucuk"><%= v.veren %></td><td class="kucuk"><%= tarih(v.tarih) %></td>
+            <td><form method="post" action="/yonetim/kullanicilar/<%= u.id %>/islem"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="islem" value="rol_al"><input type="hidden" name="rol" value="<%= v.rol %>"><button class="dugme ince tehlike">Al</button></form></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+      <form method="post" action="/yonetim/kullanicilar/<%= u.id %>/islem" class="satir-form">
+        <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="islem" value="rol_ver">
+        <select name="rol"><% for (const r of atanabilir) { %><option value="<%= r.kod %>"><%= r.kod %> — <%= r.ad %></option><% } %></select>
+        <button class="dugme ana">Rol ver</button>
+      </form>
+    </div>
+  </div>
+  <div class="panel"><h3>Açık oturumlar (<%= oturumlar.length %>)</h3>
+    <table class="tablo sik"><thead><tr><th>Başlangıç</th><th>Son işlem</th><th>IP</th><th>Otomasyonlar</th></tr></thead><tbody>
+    <% for (const o of oturumlar) { %><tr><td><%= tarih(o.baslangic) %></td><td><%= tarih(o.son_islem) %></td><td><code><%= o.ip %></code></td><td><%= o.istemciler || '—' %></td></tr><% } %>
+    </tbody></table></div>
+  <div class="panel"><h3>Son olaylar</h3><%- include('denetim-tablo', { kayitlar }) %></div>
+</div></div>
+<%- include('../parcalar/alt') %>

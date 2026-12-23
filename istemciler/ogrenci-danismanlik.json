@@ -1,0 +1,25 @@
+{
+  "istemci": {
+    "clientId": "ogrenci-danismanlik",
+    "ad": "Öğrenci Danışmanlık",
+    "aciklama": "Danışman–öğrenci görüşme ve takip",
+    "tur": "gizli",
+    "sir": "yerel-gelistirme-sirri-ogrenci-danismanlik-0001",
+    "anaSayfa": "http://localhost:5271",
+    "girisDonusAdresleri": [
+      "http://localhost:5271/signin-oidc"
+    ],
+    "cikisDonusAdresleri": [
+      "http://localhost:5271/signout-callback-oidc"
+    ],
+    "backchannelAdresi": "http://localhost:5270/api/auth/backchannel-logout",
+    "kapsamlar": "openid profile email roles kurum",
+    "izinliRoller": [
+      "Ogrenci",
+      "AkademikPersonel",
+      "DanismanlikYoneticisi"
+    ]
+  },
+  "yeniRoller": [],
+  "demoKullanicilar": []
+}

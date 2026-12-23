@@ -1,0 +1,14 @@
+<%- include('../parcalar/ust', { baslikMetni: 'Denetim kaydı' }) %>
+<div class="yonetim-duzen">
+<%- include('../parcalar/yonetim-menu') %>
+<div class="yonetim-icerik">
+  <div class="bolum-baslik"><h1>Denetim kaydı</h1><p class="soluk">Bütün giriş, çıkış, yetki ve yönetim olayları. Şifre, token ve istemci sırrı hiçbir zaman kaydedilmez.</p></div>
+  <form method="get" class="filtre">
+    <select name="olay"><option value="">Bütün olaylar</option><% for (const o of olaylar) { %><option value="<%= o %>" <%= o === secili ? 'selected' : '' %>><%= o %></option><% } %></select>
+    <input name="q" value="<%= q %>" placeholder="Kullanıcı ara">
+    <button class="dugme">Filtrele</button>
+    <a class="dugme" href="/yonetim/denetim.csv?<%= new URLSearchParams({ olay: secili, q }) %>">CSV indir</a>
+  </form>
+  <div class="panel"><%- include('denetim-tablo', { kayitlar }) %></div>
+</div></div>
+<%- include('../parcalar/alt') %>

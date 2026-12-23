@@ -1,0 +1,9 @@
+<%- include('parcalar/bas', { baslikMetni: baslik, govdeSinifi: 'orta-govde' }) %>
+<div class="orta-kart">
+  <%- include('parcalar/marka') %>
+  <h2><%= baslik %></h2>
+  <p><%= mesaj %></p>
+  <p class="hata-kodu">Hata kodu: <code><%= kod %></code></p>
+  <a class="dugme" href="/">Ana sayfaya dön</a>
+</div>
+</body></html>

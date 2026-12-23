@@ -1,0 +1,19 @@
+<%- include('../parcalar/ust', { baslikMetni: 'Roller' }) %>
+<div class="yonetim-duzen">
+<%- include('../parcalar/yonetim-menu') %>
+<div class="yonetim-icerik">
+  <div class="bolum-baslik"><h1>Roller</h1><p class="soluk"><strong>İlke:</strong> TekSifre kişinin kim olduğunu söyler; otomasyon o kişinin ne yapabileceğine kendisi karar verir. Komisyon, danışman gibi roller otomasyonların kendi panelindedir.</p></div>
+  <div class="panel">
+  <table class="tablo">
+    <thead><tr><th>Kod</th><th>Ad</th><th>Tür</th><th>Açıklama</th><th>Kişi</th></tr></thead>
+    <tbody>
+    <% for (const r of roller) { %>
+      <tr><td><code><%= r.kod %></code></td><td><%= r.ad %></td>
+        <td><span class="rozet <%= { kullanici_turu: 'iyi', kurum_gorevi: 'mavi', uygulama_yoneticisi: '', sistem: 'kotu' }[r.tur] %>"><%= { kullanici_turu: 'Kullanıcı türü', kurum_gorevi: 'Kurum görevi', uygulama_yoneticisi: 'Uygulama yöneticisi', sistem: 'Sistem' }[r.tur] %></span></td>
+        <td class="soluk kucuk"><%= r.aciklama %></td><td><%= r.tur === 'kullanici_turu' ? 'yerleşik' : r.kisi %></td></tr>
+    <% } %>
+    </tbody>
+  </table>
+  </div>
+</div></div>
+<%- include('../parcalar/alt') %>

@@ -1,0 +1,38 @@
+<%- include('parcalar/bas', { baslikMetni: 'Giriş', govdeSinifi: 'giris-govde' }) %>
+<div class="giris-duzen">
+  <section class="giris-tanitim">
+    <%- include('parcalar/marka') %>
+    <div class="tanitim-icerik">
+      <h1>Tek şifre,<br>bütün otomasyonlar.</h1>
+      <p>Üniversite e-posta adresiniz ve şifrenizle bir kez giriş yapın; Staj, Danışmanlık, Etik Kurul, MÜDEK ve diğer bütün otomasyonlara yeniden şifre yazmadan geçin.</p>
+      <ul class="tanitim-maddeler">
+        <li>Şifreniz otomasyonlarla paylaşılmaz</li>
+        <li>Bir yerden çıkınca her yerden çıkış</li>
+        <li>İsteğe bağlı iki adımlı doğrulama</li>
+      </ul>
+    </div>
+    <p class="tanitim-alt">Selçuk Üniversitesi · Teknoloji Fakültesi</p>
+  </section>
+  <section class="giris-panel">
+    <div class="giris-kart">
+      <h2>Oturum aç</h2>
+      <p class="soluk">Kurum e-postanız (@selcuk.edu.tr / @ogr.selcuk.edu.tr) ya da öğrenci numaranız ile.</p>
+      <% if (bilgi) { %><div class="uyari bilgi"><%= bilgi %></div><% } %>
+      <% if (hata) { %><div class="uyari hata" role="alert"><%= hata %></div><% } %>
+      <form method="post" action="/giris" id="girisFormu" autocomplete="on">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <input type="hidden" name="returnUrl" value="<%= returnUrl %>">
+        <label for="UserName">E-posta ya da öğrenci numarası</label>
+        <input id="UserName" name="UserName" type="text" value="<%= girilen %>" autocomplete="username" required autofocus placeholder="ornek@ogr.selcuk.edu.tr">
+        <label for="Password">Şifre</label>
+        <input id="Password" name="Password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="dugme ana tam">Giriş yap</button>
+      </form>
+      <div class="giris-not">
+        <p>Şifrenizi mi unuttunuz? Şifre işlemleri üniversite e-posta sistemi üzerinden yapılır; TekSifre şifrenizi saklamaz.</p>
+        <% if (demoModu) { %><p class="demo-not">Demo modu: <code>akademik1</code>, <code>231101001</code>, <code>baskan1</code>, <code>yonetici</code> …</p><% } %>
+      </div>
+    </div>
+  </section>
+</div>
+</body></html>

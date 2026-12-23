@@ -1,0 +1,15 @@
+<%- include('parcalar/bas', { baslikMetni: 'İki adımlı doğrulama', govdeSinifi: 'orta-govde' }) %>
+<div class="orta-kart">
+  <%- include('parcalar/marka') %>
+  <h2>İki adımlı doğrulama</h2>
+  <p class="soluk">Merhaba <%= kullanici.ad || kullanici.kullanici_adi %>. Doğrulama uygulamanızdaki (Google Authenticator, Microsoft Authenticator …) 6 haneli kodu girin.</p>
+  <% if (hata) { %><div class="uyari hata"><%= hata %></div><% } %>
+  <form method="post" action="/giris/dogrulama">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label for="kod">Doğrulama kodu</label>
+    <input id="kod" name="kod" class="kod-kutu" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required autofocus placeholder="000000">
+    <button type="submit" class="dugme ana tam">Doğrula</button>
+  </form>
+  <p class="soluk kucuk"><a href="/giris">Başka bir hesapla giriş yap</a></p>
+</div>
+</body></html>

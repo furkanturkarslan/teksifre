@@ -1,0 +1,25 @@
+{
+  "istemci": {
+    "clientId": "etik-kurul",
+    "ad": "Etik Kurul",
+    "aciklama": "Etik kurul başvuru ve karar süreci",
+    "tur": "gizli",
+    "sir": "yerel-gelistirme-sirri-etik-kurul-0001",
+    "anaSayfa": "http://localhost:5231",
+    "girisDonusAdresleri": [
+      "http://localhost:5231/signin-oidc"
+    ],
+    "cikisDonusAdresleri": [
+      "http://localhost:5231/signout-callback-oidc"
+    ],
+    "backchannelAdresi": "http://localhost:5230/api/auth/backchannel-logout",
+    "kapsamlar": "openid profile email roles kurum",
+    "izinliRoller": [
+      "AkademikPersonel",
+      "Ogrenci",
+      "EtikKurulYoneticisi"
+    ]
+  },
+  "yeniRoller": [],
+  "demoKullanicilar": []
+}

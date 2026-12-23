@@ -1,0 +1,24 @@
+{
+  "istemci": {
+    "clientId": "selcuk-sds",
+    "ad": "Selçuk SDS",
+    "aciklama": "Sınav başarı analizi ve değerlendirme",
+    "tur": "gizli",
+    "sir": "yerel-gelistirme-sirri-selcuk-sds-0001",
+    "anaSayfa": "http://localhost:5211",
+    "girisDonusAdresleri": [
+      "http://localhost:5211/signin-oidc"
+    ],
+    "cikisDonusAdresleri": [
+      "http://localhost:5211/signout-callback-oidc"
+    ],
+    "backchannelAdresi": "http://localhost:5210/api/auth/backchannel-logout",
+    "kapsamlar": "openid profile email roles kurum",
+    "izinliRoller": [
+      "AkademikPersonel",
+      "SdsYoneticisi"
+    ]
+  },
+  "yeniRoller": [],
+  "demoKullanicilar": []
+}

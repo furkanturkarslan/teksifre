@@ -1,0 +1,22 @@
+<%- include('bas') %>
+<header class="ustbar">
+  <div class="ustbar-ic">
+    <%- include('marka') %>
+    <nav class="ustnav">
+      <a href="/hesabim" class="<%= sekme === 'ana' ? 'secili' : '' %>">Uygulamalarım</a>
+      <a href="/hesabim/oturumlar" class="<%= sekme === 'oturumlar' ? 'secili' : '' %>">Oturumlarım</a>
+      <a href="/hesabim/guvenlik" class="<%= sekme === 'guvenlik' ? 'secili' : '' %>">Güvenlik</a>
+      <% if (yonetici) { %><a href="/yonetim" class="<%= ['genel','istemciler','kullanicilar','roller','denetim','yoturumlar'].includes(sekme) ? 'secili' : '' %>">Yönetim</a><% } %>
+    </nav>
+    <div class="ustkullanici">
+      <span class="avatar"><%= basHarf([oturumKullanici.ad, oturumKullanici.soyad].filter(Boolean).join(' ') || oturumKullanici.kullanici_adi) %></span>
+      <span class="ustkullanici-ad"><%= [oturumKullanici.ad, oturumKullanici.soyad].filter(Boolean).join(' ') || oturumKullanici.kullanici_adi %></span>
+      <form method="post" action="/cikis" class="satir-ici">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button type="submit" class="dugme ince">Çıkış</button>
+      </form>
+    </div>
+  </div>
+</header>
+<% if (demoModu) { %><div class="demo-serit">Yerel geliştirme · demo modu açık</div><% } %>
+<main class="sayfa">

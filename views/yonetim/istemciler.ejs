@@ -1,0 +1,26 @@
+<%- include('../parcalar/ust', { baslikMetni: 'Otomasyonlar' }) %>
+<div class="yonetim-duzen">
+<%- include('../parcalar/yonetim-menu') %>
+<div class="yonetim-icerik">
+  <div class="bolum-baslik"><h1>Otomasyonlar (istemciler)</h1><p class="soluk">TekSifre'ye bağlı uygulamalar. Kayıtlar <code>istemciler/</code> klasöründeki <code>teksifre-istemci.json</code> dosyalarından okunur; istemci sırrının yalnızca özeti tutulur.</p></div>
+  <div class="panel">
+  <table class="tablo">
+    <thead><tr><th>Otomasyon</th><th>client_id</th><th>Tür</th><th>İzinli roller</th><th>Back-channel</th><th>Açık oturum</th><th>Durum</th></tr></thead>
+    <tbody>
+    <% for (const i of istemciler) { %>
+      <tr>
+        <td><span class="uyg-ikon kucuk-ikon"><%= basHarf(i.ad) %></span> <strong><%= i.ad %></strong></td>
+        <td><code><%= i.clientId %></code></td>
+        <td><%= i.tur === 'gizli' ? 'Gizli istemci' : 'Açık (PKCE)' %></td>
+        <td><% for (const r of i.izinliRoller) { %><span class="rozet"><%= r %></span> <% } %><%= i.izinliRoller.length ? '' : 'herkes' %></td>
+        <td><%= i.backchannelAdresi ? '✓' : '—' %></td>
+        <td><%= i.oturum %></td>
+        <td><form method="post" action="/yonetim/istemciler/<%= i.clientId %>/durum"><input type="hidden" name="_csrf" value="<%= csrf %>">
+          <button class="dugme ince <%= i.aktif ? '' : 'tehlike' %>"><%= i.aktif ? 'Aktif' : 'Pasif' %></button></form></td>
+      </tr>
+    <% } %>
+    </tbody>
+  </table>
+  </div>
+</div></div>
+<%- include('../parcalar/alt') %>

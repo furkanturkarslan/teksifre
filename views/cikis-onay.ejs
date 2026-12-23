@@ -1,0 +1,13 @@
+<%- include('parcalar/bas', { baslikMetni: 'Çıkış', govdeSinifi: 'orta-govde' }) %>
+<div class="orta-kart">
+  <%- include('parcalar/marka') %>
+  <h2>Çıkış yapılsın mı?</h2>
+  <p><%= istemci ? istemci.ad + ' sizi TekSifre\'den çıkarmak istiyor.' : 'TekSifre oturumunuz kapatılacak.' %> Bağlı bütün otomasyonlardan da çıkış yapılır.</p>
+  <form method="post" action="/connect/endsession" id="cikisOnayFormu">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <% for (const a of ['post_logout_redirect_uri','state','client_id']) { if (params[a]) { %><input type="hidden" name="<%= a %>" value="<%= params[a] %>"><% } } %>
+    <button type="submit" name="karar" value="cikis" class="dugme ana">Evet, çıkış yap</button>
+    <a class="dugme" href="/hesabim">Vazgeç</a>
+  </form>
+</div>
+</body></html>

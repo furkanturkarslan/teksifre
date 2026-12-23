@@ -1,0 +1,10 @@
+<table class="tablo sik">
+  <thead><tr><th>Zaman</th><th>Olay</th><th>Sonuç</th><th>Kullanıcı</th><th>Otomasyon</th><th>IP</th><th>Ayrıntı</th></tr></thead>
+  <tbody>
+  <% for (const d of kayitlar) { %>
+    <tr><td class="bosluksuz"><%= tarih(d.zaman) %></td><td><code><%= d.olay %></code></td>
+      <td><span class="rozet <%= d.sonuc === 'basarili' ? 'iyi' : d.sonuc === 'basarisiz' ? 'kotu' : '' %>"><%= { basarili: 'başarılı', basarisiz: 'başarısız', bilgi: 'bilgi' }[d.sonuc] %></span></td>
+      <td><%= d.kullanici || '—' %></td><td><%= d.client_id || '—' %></td><td><code><%= d.ip || '—' %></code></td><td class="soluk"><%= d.ayrinti || '' %></td></tr>
+  <% } %>
+  </tbody>
+</table>

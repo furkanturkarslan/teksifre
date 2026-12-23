@@ -1,0 +1,33 @@
+<%- include('../parcalar/ust', { baslikMetni: 'Kullanıcılar' }) %>
+<div class="yonetim-duzen">
+<%- include('../parcalar/yonetim-menu') %>
+<div class="yonetim-icerik">
+  <div class="bolum-baslik"><h1>Kullanıcılar</h1><p class="soluk">Kişiler ilk girişte üniversite API'sinden gelen bilgilerle kendiliğinden oluşur. Henüz giriş yapmamış birine rol vermek için e-postayla önceden ekleyin.</p></div>
+  <% if (hata) { %><div class="uyari hata"><%= hata %></div><% } %>
+  <div class="iki-sutun genis-sol">
+    <form method="get" class="filtre"><input name="q" value="<%= q %>" placeholder="Ad, e-posta ya da öğrenci no"><button class="dugme">Ara</button></form>
+    <form method="post" action="/yonetim/kullanicilar/onceden" class="filtre">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input name="eposta" type="email" placeholder="ad.soyad@selcuk.edu.tr" required><button class="dugme ana">Önceden ekle</button>
+    </form>
+  </div>
+  <div class="panel">
+  <table class="tablo">
+    <thead><tr><th>Ad soyad</th><th>Kullanıcı / e-posta</th><th>Tür</th><th>Bölüm</th><th>Roller</th><th>Son giriş</th><th>Durum</th></tr></thead>
+    <tbody>
+    <% for (const u of liste) { %>
+      <tr class="tiklanir">
+        <td><a href="/yonetim/kullanicilar/<%= u.id %>"><strong><%= [u.unvan, u.ad, u.soyad].filter(Boolean).join(' ') || (u.son_giris ? u.eposta : '(henüz giriş yapmadı)') %></strong></a></td>
+        <td class="kucuk"><%= u.kullanici_adi %><% if (u.kullanici_adi !== u.eposta) { %><br><span class="soluk"><%= u.eposta %></span><% } %></td>
+        <td><%= u.tur %></td><td class="kucuk"><%= u.bolum || '—' %></td>
+        <td><% for (const r of u.roller) { %><span class="rozet"><%= r %></span> <% } %></td>
+        <td class="kucuk"><%= tarih(u.son_giris) %></td>
+        <td><% if (!u.aktif) { %><span class="rozet kotu">pasif</span><% } else if (u.kilit_bitis > Date.now()) { %><span class="rozet kotu">kilitli</span><% } else { %><span class="rozet iyi">aktif</span><% } %>
+            <% if (u.totp_acik) { %><span class="rozet">2FA</span><% } %> <span class="rozet soluk-rozet"><%= u.kaynak %></span></td>
+      </tr>
+    <% } %>
+    </tbody>
+  </table>
+  </div>
+</div></div>
+<%- include('../parcalar/alt') %>

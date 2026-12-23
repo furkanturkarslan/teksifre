@@ -1,0 +1,25 @@
+{
+  "istemci": {
+    "clientId": "lisans-projeleri",
+    "ad": "Lisans Projeleri",
+    "aciklama": "Bitirme projesi takip ve yönetimi",
+    "tur": "gizli",
+    "sir": "yerel-gelistirme-sirri-lisans-projeleri-0001",
+    "anaSayfa": "http://localhost:5311",
+    "girisDonusAdresleri": [
+      "http://localhost:5311/signin-oidc"
+    ],
+    "cikisDonusAdresleri": [
+      "http://localhost:5311/signout-callback-oidc"
+    ],
+    "backchannelAdresi": "http://localhost:5310/api/auth/backchannel-logout",
+    "kapsamlar": "openid profile email roles kurum",
+    "izinliRoller": [
+      "Ogrenci",
+      "AkademikPersonel",
+      "LisansProjeYoneticisi"
+    ]
+  },
+  "yeniRoller": [],
+  "demoKullanicilar": []
+}

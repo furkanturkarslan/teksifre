@@ -1,0 +1,53 @@
+<%- include('../parcalar/ust', { baslikMetni: 'Yönetim' }) %>
+<div class="yonetim-duzen">
+<%- include('../parcalar/yonetim-menu') %>
+<div class="yonetim-icerik">
+  <div class="bolum-baslik"><h1>Genel bakış</h1><p class="soluk">Son 24 saat ve sistem durumu.</p></div>
+  <div class="istatistik-izgara">
+    <div class="istatistik"><small>Başarılı giriş</small><strong><%= ist.basariliGiris %></strong></div>
+    <div class="istatistik"><small>Hatalı giriş</small><strong><%= ist.basarisizGiris %></strong></div>
+    <div class="istatistik"><small>Kilitlenen hesap</small><strong><%= ist.kilitlenen %></strong></div>
+    <div class="istatistik"><small>Engellenen erişim</small><strong><%= ist.yetkisiz %></strong></div>
+    <div class="istatistik"><small>Aktif oturum</small><strong><%= sayilar.oturum %></strong></div>
+    <div class="istatistik"><small>Bağlı otomasyon</small><strong><%= sayilar.istemci %></strong></div>
+  </div>
+  <% const enCok = Math.max(1, ...hafta.map((g) => Math.max(g.basarili, g.basarisiz))); const boy = (n) => (n ? Math.max(3, Math.round((n / enCok) * 110)) : 0); %>
+  <div class="panel">
+    <h3>Son 7 gün</h3>
+    <p class="grafik-aciklama kucuk"><span class="durum-nokta iyi"></span>Başarılı giriş <span class="durum-nokta kotu"></span>Hatalı giriş</p>
+    <svg class="grafik" viewBox="0 0 700 165" role="img" aria-label="Son 7 günün giriş sayıları">
+      <line x1="0" y1="135" x2="700" y2="135" class="eksen"/>
+      <% hafta.forEach((g, i) => { const x = i * 100 + 50; %>
+      <g><title><%= g.etiket %>: <%= g.basarili %> başarılı, <%= g.basarisiz %> hatalı</title>
+        <rect class="cubuk-iyi" x="<%= x - 24 %>" y="<%= 135 - boy(g.basarili) %>" width="22" height="<%= boy(g.basarili) %>" rx="3"/>
+        <rect class="cubuk-kotu" x="<%= x + 2 %>" y="<%= 135 - boy(g.basarisiz) %>" width="22" height="<%= boy(g.basarisiz) %>" rx="3"/>
+        <% if (g.basarili) { %><text x="<%= x - 13 %>" y="<%= 129 - boy(g.basarili) %>"><%= g.basarili %></text><% } %>
+        <% if (g.basarisiz) { %><text x="<%= x + 13 %>" y="<%= 129 - boy(g.basarisiz) %>"><%= g.basarisiz %></text><% } %>
+        <text x="<%= x %>" y="155"><%= g.etiket %></text></g>
+      <% }) %>
+    </svg>
+  </div>
+  <div class="iki-sutun">
+    <div class="panel">
+      <h3>Üniversite kimlik servisi</h3>
+      <p><span class="durum-nokta <%= servis.durum === 'ulasilamiyor' ? 'kotu' : 'iyi' %>"></span>
+        <strong><%= servis.durum === 'ulasilamiyor' ? 'Ulaşılamıyor' : 'Çalışıyor' %></strong><%= servis.surum ? ' · sürüm ' + servis.surum : '' %></p>
+      <p class="soluk kucuk"><code><%= servis.adres %></code></p>
+      <% if (servis.hata) { %><p class="soluk kucuk"><%= servis.hata %></p><% } %>
+      <p class="soluk kucuk">Demo modu: <%= demo ? 'açık (yalnızca yerel geliştirme)' : 'kapalı' %></p>
+    </div>
+    <div class="panel">
+      <h3>Hesaplar</h3>
+      <ul class="kontrol-liste">
+        <li class="tamam"><%= sayilar.kullanici %> kayıtlı kullanıcı</li>
+        <li class="<%= sayilar.kilitli ? 'eksik' : 'tamam' %>"><%= sayilar.kilitli %> şu an kilitli hesap</li>
+        <li class="tamam"><%= sayilar.ikiAdimli %> kullanıcıda iki adımlı doğrulama açık</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Son olaylar <a class="kucuk" href="/yonetim/denetim">tümü →</a></h3>
+    <%- include('denetim-tablo', { kayitlar: son }) %>
+  </div>
+</div></div>
+<%- include('../parcalar/alt') %>
